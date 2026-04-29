@@ -8,6 +8,16 @@ SAVE_FILE = Path.home()
 TASK_TIME = 25 * 60
 BREAK_TIME = 5 * 60
 
+def load_sessions():
+        if not SAVE_FILE.exists():
+                return []
+        try:
+                text = SAVE_FILE.read_text()
+                return json.loads(text) if text.strip() else []
+        except json.JSONDecodeError:
+                print("Warning: session file corrupted, starting fresh")
+                return []
+
 def log_session(task, duration ):
         sessions: []
         if SAVE_FILE.exists():
@@ -38,14 +48,15 @@ def countdown(seconds, label):
         return True
 
 def show_stats():
+        sessions = load_sessions()
         if not SAVE_FILE.exists():
                 print("No Sessions Yet")
                 return
-        sessions = json.loads(SAVE_FILE.read_text())
+        
         today = datetime.date.today().isoformat()
         today_sessions = [s for s in sessions if s["date"] == today]
         today_min = sum(s["duration_min"] for s in today_sessions)
-        print(f"\nToday:  {len(today_sessions)} sessions. {total_min} min focused")
+        print(f"\nToday:  {len(today_sessions)} sessions. {today_min} min focused")
         for s in today_sessions[-5:]:
                 print(f" {s['time']} - {s['task']} ({s['duration_min']}m)")
 
@@ -55,7 +66,7 @@ def main():
                     print("\n1. Start focus session\n2. Stats\n3. Exit")
                     choice = input("> ").strip()
 
-                    if choice == "i":
+                    if choice == "1":
                             task = input("Task name: ").strip() or "Deep Work"
                             print(f"\nStarting: {task}")
                             if countdown(TASK_TIME, "FOCUS"):
