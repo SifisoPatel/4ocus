@@ -19,16 +19,17 @@ def load_sessions():
                 return []
 
 def log_session(task, duration ):
-        sessions: []
-        if SAVE_FILE.exists():
-                sessions = json.loads(SAVE_FILE.read_text())
+        sessions = load_sessions()
         sessions.append({
                 "task": task,
                 "duration_min": duration,
                 "date": datetime.date.today().isoformat(),
                 "time": datetime.datetime.now().strftime("%H:%M")
         })
-        SAVE_FILE.write_text(json.dumps(sessions, indent=2))
+        try:
+            SAVE_FILE.write_text(json.dumps(sessions, indent=2))
+        except PermissionError:
+                print("Warning: cant save session. Run from a folder you own")
 
 def countdown(seconds, label):
         try: 
