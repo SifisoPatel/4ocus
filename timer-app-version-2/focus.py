@@ -49,3 +49,23 @@ def show_stats():
         for s in today_sessions[-5:]:
                 print(f" {s['time']} - {s['task']} ({s['duration_min']}m)")
 
+def main(): 
+            print("=== MIDAS FOCUS v1 ===")
+            while True:
+                    print("\n1. Start focus session\n2. Stats\n3. Exit")
+                    choice = input("> ").strip()
+
+                    if choice == "i":
+                            task = input("Task name: ").strip() or "Deep Work"
+                            print(f"\nStarting: {task}")
+                            if countdown(TASK_TIME, "FOCUS"):
+                                    log_session(task, TASK_TIME)
+                                    print("Take a break")
+                                    countdown(BREAK_TIME, "BREAK")
+                    elif choice == "2":
+                            show_stats()
+                    elif choice == "3":
+                            break
+                    
+if __name__ == "__main__":
+        main()
