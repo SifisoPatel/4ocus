@@ -4,7 +4,7 @@ import json
 import os
 from pathlib import Path
 
-SAVE_FILE = Path.home() / ".midas_focus.json" # fixed: was Path.home()
+SAVE_FILE = Path.home() / ".midas_focus.json"
 TASK_TIME = 25 * 60
 BREAK_TIME = 5 * 60
 
@@ -61,19 +61,41 @@ def show_stats():
     for s in today_sessions[-5:]:
         print(f" {s['time']} - {s['task']} ({s['duration_min']}m)")
 
+def run_pomodoro_loop(task):
+    session_count = 0
+    try:
+        while True:
+            session_count += 1
+            print(f"\n=== Session {session_count} ===")
+            print(f"Starting: {task}")
+            
+            if not countdown(TASK_TIME, "FOCUS"):
+                break
+            log_session(task, TASK_TIME)
+            
+            print(f"\nSession {session_count} complete! Take a break")
+            if not countdown(BREAK_TIME, "BREAK"):
+                break
+            
+            print("\nBreak over. Press Ctrl+C to stop, or wait 3s to continue...")
+            try:
+                time.sleep(3)
+            except KeyboardInterrupt:
+                print("\nStopping pomodoro loop.")
+                break
+                
+    except KeyboardInterrupt:
+        print(f"\nStopped. Completed {session_count - 1} full sessions.")
+
 def main():
-    print("=== MIDAS FOCUS v1 ===")
+    print("=== MIDAS FOCUS v1.1 ===")
     while True:
         print("\n1. Start focus session\n2. Stats\n3. Exit")
         choice = input("> ").strip()
 
         if choice == "1":
             task = input("Task name: ").strip() or "Deep Work"
-            print(f"\nStarting: {task}")
-            if countdown(TASK_TIME, "FOCUS"):
-                log_session(task, TASK_TIME)
-                print("Take a break")
-                countdown(BREAK_TIME, "BREAK")
+            run_pomodoro_loop(task)
         elif choice == "2":
             show_stats()
         elif choice == "3":
