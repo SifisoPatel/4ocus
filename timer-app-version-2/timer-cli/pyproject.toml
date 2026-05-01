@@ -1,0 +1,16 @@
+[project]
+name = "midas-focus"
+version = "1.0.0"
+description = "Midas Pomodoro focus timer CLI"
+requires-python = ">=3.8"
+dependencies = []
+
+[project.scripts]
+focus = "focus:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["focus"]
