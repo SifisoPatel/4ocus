@@ -1,7 +1,7 @@
 [project]
-name = "midas-focus"
+name = "focus"
 version = "1.0.0"
-description = "Midas Pomodoro focus timer CLI"
+description = "Pomodoro focus timer CLI"
 requires-python = ">=3.8"
 dependencies = []
 

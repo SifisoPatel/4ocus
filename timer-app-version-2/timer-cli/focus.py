@@ -4,7 +4,7 @@ import json
 import os
 from pathlib import Path
 
-SAVE_FILE = Path.home() / ".midas_focus.json"
+SAVE_FILE = Path.home() / ".focus.json"
 TASK_TIME = 25 * 60
 BREAK_TIME = 5 * 60
 
@@ -88,7 +88,7 @@ def run_pomodoro_loop(task):
         print(f"\nStopped. Completed {session_count - 1} full sessions.")
 
 def main():
-    print("=== MIDAS FOCUS v1.1 ===")
+    print("=== 4'oCus ===")
     while True:
         print("\n1. Start focus session\n2. Stats\n3. Exit")
         choice = input("> ").strip()
