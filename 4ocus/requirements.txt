@@ -1,0 +1,2 @@
+# 4'oCus has zero external dependencies
+# Requires Python 3.6+
